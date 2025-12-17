@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Event delegation for "Add to Cart" buttons
     document.body.addEventListener('click', (event) => {
         if (event.target.classList.contains('add-to-cart')) {
+            console.log('Add to Cart button clicked');
             const button = event.target;
             const productItem = button.parentElement;
             const productName = productItem.querySelector('h3').innerText;
@@ -87,12 +88,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 price: parseInt(price, 10)
             };
 
-            bag.push(product);
-            localStorage.setItem('bag', JSON.stringify(bag));
-            console.log(`${productName} (${weight}) added to bag for ₹${price}.`);
-            alert(`${productName} (${weight}) has been added to your bag for ₹${price}.`);
-
-            updateBagDisplay();
+            try {
+                const bag = JSON.parse(localStorage.getItem('bag')) || [];
+                bag.push(product);
+                localStorage.setItem('bag', JSON.stringify(bag));
+                console.log(`${productName} (${weight}) added to bag for ₹${price}.`);
+                alert(`${productName} (${weight}) has been added to your bag for ₹${price}.`);
+                updateBagDisplay();
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Unable to add item to cart. Please try again.');
+            }
         }
     });
 
