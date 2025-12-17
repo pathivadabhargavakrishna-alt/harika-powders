@@ -7,6 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const bag = JSON.parse(localStorage.getItem('bag')) || [];
 
+    if (!bag.length) {
+        console.log('Bag is empty or localStorage is not working.');
+        alert('Your cart is empty. Please add items again.');
+    }
+
     // Example bag items (replace with dynamic data)
     const bagItems = [
         { name: "Product 1", price: 10.99, quantity: 2 },
