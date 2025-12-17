@@ -63,10 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
         totalPriceElement.textContent = totalPrice.toFixed(2);
     }
 
-    // Add event listeners to all "Add to Cart" buttons
-    const addToCartButtons = document.querySelectorAll('.add-to-cart');
-    addToCartButtons.forEach((button) => {
-        button.addEventListener('click', () => {
+    // Event delegation for "Add to Cart" buttons
+    document.body.addEventListener('click', (event) => {
+        if (event.target.classList.contains('add-to-cart')) {
+            const button = event.target;
             const productItem = button.parentElement;
             const productName = productItem.querySelector('h3').innerText;
             const productDescription = productItem.querySelector('p').innerText;
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
             alert(`${productName} (${weight}) has been added to your bag for ₹${price}.`);
 
             updateBagDisplay();
-        });
+        }
     });
 
     // Function to send bag details to WhatsApp
